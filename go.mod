@@ -13,7 +13,7 @@ require (
 	github.com/anacrolix/squirrel v0.6.4
 	github.com/anacrolix/tagflag v1.4.0
 	github.com/anacrolix/torrent v1.62.0
-	github.com/arl/statsviz v0.4.0
+	github.com/arl/statsviz v0.8.2
 	github.com/honeycombio/honeycomb-opentelemetry-go v0.11.0
 	github.com/prometheus/client_golang v1.12.2
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0
@@ -62,7 +62,7 @@ require (
 	github.com/google/btree v1.1.2 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
-	github.com/gorilla/websocket v1.5.0 // indirect
+	github.com/gorilla/websocket v1.5.3 // indirect
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.27.3 // indirect
 	github.com/honeycombio/otel-config-go v1.17.0 // indirect
 	github.com/huandu/xstrings v1.3.2 // indirect
@@ -101,7 +101,7 @@ require (
 	github.com/prometheus/procfs v0.7.3 // indirect
 	github.com/protolambda/ctxlock v0.1.0 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
-	github.com/rogpeppe/go-internal v1.14.1 // indirect
+	github.com/rogpeppe/go-internal v1.15.0 // indirect
 	github.com/rs/dnscache v0.0.0-20211102005908-e0241e321417 // indirect
 	github.com/ryszard/goskiplist v0.0.0-20150312221310-2dfbae5fcf46 // indirect
 	github.com/sethvargo/go-envconfig v1.3.0 // indirect
