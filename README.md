@@ -59,6 +59,36 @@ Options:
 
 Confluence will announce itself to DHT, and wait for HTTP activity. Torrents are added to the client as needed. Without an active request on a torrent, it is kicked from the client after the torrent grace period. Its data however may remain in the cache for future uses of that torrent.
 
+IP blocklist
+============
+
+Confluence refuses peers in an IP blocklist if it finds a file named `packed-blocklist` in its working directory at startup. If there's no such file, it logs `open packed-blocklist: no such file or directory` and runs without a blocklist. That message is harmless.
+
+The file is in the packed format of anacrolix/torrent's [iplist](https://pkg.go.dev/github.com/anacrolix/torrent/iplist) package. It is memory-mapped, so even large lists cost little memory. To make one, get a blocklist in the [P2P plaintext format](https://en.wikipedia.org/wiki/PeerGuardian#P2P_plaintext_format), such as those from [iblocklist.com](https://www.iblocklist.com/lists), with lines like:
+
+```
+Some Org:1.2.3.0-1.2.3.255
+```
+
+Then convert it with the [pack-blocklist](https://github.com/anacrolix/torrent/tree/master/iplist/cmd/pack-blocklist) command, which reads the plaintext list on stdin and writes the packed list to stdout:
+
+```
+go install github.com/anacrolix/torrent/iplist/cmd/pack-blocklist@latest
+pack-blocklist < list.p2p > packed-blocklist
+```
+
+The ranges must be sorted by their first address, because lookups use a binary search, and pack-blocklist doesn't sort them. If your list isn't sorted, or comes gzipped, this sorts it on the way through (descriptions may contain colons, so the address is taken after the last one):
+
+```
+gunzip -c list.p2p.gz |
+  awk -F: '/^[^#]/ && NF { split($NF, r, "-"); print r[1] "\t" $0 }' |
+  sort -t "$(printf '\t')" -k1,1V |
+  cut -f2- |
+  pack-blocklist > packed-blocklist
+```
+
+Only IPv4 ranges are supported in the plaintext format. A range nested inside a larger one can hide the rest of the larger range from lookups, so lists without overlapping ranges work best.
+
 Routes
 ======
 
