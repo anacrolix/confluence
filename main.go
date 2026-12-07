@@ -72,6 +72,8 @@ var flags = struct {
 	CollectCamouflageData bool
 
 	AnalyzePeerUploadOrder bool `help:"Installs the peer upload order analysis"`
+
+	Version bool `help:"Print version information and exit"`
 }{
 	Addr:           "localhost:8080",
 	CacheCapacity:  10 << 30,
@@ -229,6 +231,10 @@ func main() {
 	statsviz.RegisterDefault()
 	log.SetFlags(log.Flags() | log.Lshortfile)
 	tagflag.Parse(&flags)
+	if flags.Version {
+		fmt.Println(versionString())
+		return
+	}
 	app.RunContext(mainErr)
 }
 

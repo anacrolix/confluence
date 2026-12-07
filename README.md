@@ -47,6 +47,7 @@ Options:
   -uPnPPortForwarding      (bool)            Port forward via UPnP
   -unlimitedCache          (bool)            Don't limit cache capacity
   -utpPeers                (bool)            Allow uTP peers (Default: true)
+  -version                 (bool)            Print version information and exit
 ```
 
 Confluence will announce itself to DHT, and wait for HTTP activity. Torrents are added to the client as needed. Without an active request on a torrent, it is kicked from the client after the torrent grace period. Its data however may remain in the cache for future uses of that torrent.
