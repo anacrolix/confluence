@@ -11,6 +11,13 @@ Installation
 go install github.com/anacrolix/confluence@latest
 ```
 
+## Docker
+Images are published to the GitHub Container Registry for `linux/amd64` and `linux/arm64`. `latest` is the newest release, and `master` follows the master branch.
+```
+docker run -p 8080:8080 -p 42069:42069 -p 42069:42069/udp -v confluence:/data ghcr.io/anacrolix/confluence
+```
+The container listens for HTTP on `:8080` and keeps its databases in `/data`. Arguments after the image name replace the default `-addr=:8080`, so pass it again along with any other flags.
+
 ## Module
 ```
 go get github.com/anacrolix/confluence
