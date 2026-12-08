@@ -2,6 +2,35 @@
 
 All notable changes to [anacrolix/confluence](https://github.com/anacrolix/confluence) are documented in this file.
 
+## [v1.18.0] - 2026-12-09
+
+Adds a `-version` flag, publishes Docker images to GHCR again, and updates to anacrolix/torrent
+v1.65.0, which requires Go 1.27.4 and carries its security fixes since v1.64.0.
+
+**Security:**
+
+- Update anacrolix/torrent to [v1.65.0](https://github.com/anacrolix/torrent/blob/v1.65.0/CHANGELOG.md),
+  which pulls pion/dtls/v3 v3.1.16 (GO-2026-6165) and pion/stun/v3 v3.1.7 (GO-2026-6163), and
+  hardens torrent against crafted torrents and peers, including a remotely triggerable panic in
+  v1.64.0's bencode decoder (`610c5de`, `186f5ee`)
+- Update github.com/arl/statsviz to v0.8.2, so the gorilla/websocket it pulls in is v1.5.3 rather
+  than v1.5.0, which is affected by GO-2026-6278 (`d78d515`)
+
+**Behaviour changes:**
+
+- Requires Go 1.27.4, from anacrolix/torrent v1.65.0 (`610c5de`)
+
+Changes:
+
+- Add `-version`, which prints the module version (or, for a build from a checkout, the VCS
+  pseudo-version and commit time) and the Go version, then exits (#57, `b21a902`, fixes #21)
+- `-h` shows the default of every bool option, such as `-seed (Default: false)` and
+  `-tcpPeers (Default: true)`, via a tagflag update (#56, `5815849`, fixes #39)
+- Docker images are published to GHCR again, from pushes to `master` and `v*` tags. The old
+  workflow was invalid and never ran (#55, `ae3ee8b`, #60, `166b7b9`, fixes #40)
+- README documents the `packed-blocklist` file and how to make one with `pack-blocklist`
+  (#58, `bd83ac7`, fixes #28)
+
 ## [v1.17.0] - 2026-12-02
 
 Builds against current anacrolix/torrent again, with request cancellation going through the torrent
