@@ -12,7 +12,7 @@ require (
 	github.com/anacrolix/publicip v0.2.0
 	github.com/anacrolix/squirrel v0.6.4
 	github.com/anacrolix/tagflag v1.4.1-0.20261207235407-76d64dd23b90
-	github.com/anacrolix/torrent v1.64.1-0.20261206081338-80108cf58a17
+	github.com/anacrolix/torrent v1.65.0
 	github.com/arl/statsviz v0.8.2
 	github.com/honeycombio/honeycomb-opentelemetry-go v0.11.0
 	github.com/prometheus/client_golang v1.12.2
