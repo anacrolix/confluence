@@ -119,8 +119,8 @@ github.com/anacrolix/tagflag v1.0.0/go.mod h1:1m2U/K6ZT+JZG0+bdMK6qauP49QT4wE5pm
 github.com/anacrolix/tagflag v1.1.0/go.mod h1:Scxs9CV10NQatSmbyjqmqmeQNwGzlNe0CMUMIxqHIG8=
 github.com/anacrolix/tagflag v1.4.1-0.20261207235407-76d64dd23b90 h1:/DFtEpk4T6sB5NXRUFHFrJPV0xpQ0QVbBtK1alqXRGo=
 github.com/anacrolix/tagflag v1.4.1-0.20261207235407-76d64dd23b90/go.mod h1:wDJ7PQku4JwTEkibjIAlj/9TOdVYx34v3Nk+g9tr1k0=
-github.com/anacrolix/torrent v1.64.1-0.20261206081338-80108cf58a17 h1:PYKBTP34BdvZSmewrBPzooDBSDEHYrNW4d2DLBnmLdQ=
-github.com/anacrolix/torrent v1.64.1-0.20261206081338-80108cf58a17/go.mod h1:xsibxkH9rRRMGQ9rVflmWXQLKnUZxh+NG5bQO2xQ/Yk=
+github.com/anacrolix/torrent v1.65.0 h1:SxZWNyCzUF3IzsiTgK63rhgFdQPj2Ezf0TSAfDPTIPM=
+github.com/anacrolix/torrent v1.65.0/go.mod h1:xsibxkH9rRRMGQ9rVflmWXQLKnUZxh+NG5bQO2xQ/Yk=
 github.com/anacrolix/upnp v0.1.4 h1:+2t2KA6QOhm/49zeNyeVwDu1ZYS9dB9wfxyVvh/wk7U=
 github.com/anacrolix/upnp v0.1.4/go.mod h1:Qyhbqo69gwNWvEk1xNTXsS5j7hMHef9hdr984+9fIic=
 github.com/apache/thrift v0.12.0/go.mod h1:cp2SuWMxlEZw2r+iP2GNCdIi4C1qmUzdZFSVb+bacwQ=
