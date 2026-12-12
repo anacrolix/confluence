@@ -40,7 +40,7 @@ func dataPathHandler(w http.ResponseWriter, r *request) {
 }
 
 func setFilenameContentDisposition(w http.ResponseWriter, filename string) {
-	w.Header().Set("Content-Disposition", "filename="+strconv.Quote(filename))
+	w.Header().Set("Content-Disposition", mime.FormatMediaType("inline", map[string]string{"filename": filename}))
 }
 
 func dataHandler(w http.ResponseWriter, r *request,
